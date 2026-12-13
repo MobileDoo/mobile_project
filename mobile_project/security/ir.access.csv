@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_mobile_timesheet_timer_user,mobile.timesheet.timer own,mobile.timesheet.timer,base.group_user,crud,"[('user_id', '=', user.id)]"
