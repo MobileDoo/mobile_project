@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- A timer is the user's own: nobody else sees or stops it. -->
+    <record id="rule_mobile_timesheet_timer_own" model="ir.rule">
+        <field name="name">Mobile timesheet timer: own</field>
+        <field name="model_id" ref="model_mobile_timesheet_timer"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+</odoo>

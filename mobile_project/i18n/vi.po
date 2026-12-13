@@ -1,0 +1,54 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mobile_project
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: vi\n"
+
+#. module: mobile_project
+#. odoo-python
+#: code:addons/mobile_project/models/mobile_api.py:0
+msgid "My tasks"
+msgstr "Việc của tôi"
+
+#. module: mobile_project
+#. odoo-python
+#: code:addons/mobile_project/models/mobile_api.py:0
+msgid "Tasks"
+msgstr "Công việc"
+
+#. module: mobile_project
+#. odoo-python
+#: code:addons/mobile_project/models/mobile_task_service.py:0
+msgid "Stop and log the time"
+msgstr "Dừng và ghi giờ"
+
+#. module: mobile_project
+#. odoo-python
+#: code:addons/mobile_project/models/mobile_task_service.py:0
+msgid "Start the timer"
+msgstr "Bắt đầu tính giờ"
+
+#. module: mobile_project
+#. odoo-python
+#: code:addons/mobile_project/models/mobile_task_service.py:0
+msgid "Done"
+msgstr "Xong"
+
+#. module: mobile_project
+#. odoo-python
+#: code:addons/mobile_project/models/mobile_task_service.py:0
+msgid "No timer runs on this task."
+msgstr "Không có đồng hồ nào đang chạy trên công việc này."
+
+#. module: mobile_project
+#. odoo-python
+#: code:addons/mobile_project/models/mobile_task_service.py:0
+#, python-format
+msgid "%(minutes)s minutes logged on %(task)s"
+msgstr "Đã ghi %(minutes)s phút cho %(task)s"
