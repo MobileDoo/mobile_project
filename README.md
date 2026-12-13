@@ -1,0 +1,86 @@
+# Mobile Projects
+
+![Odoo 17.0](https://img.shields.io/badge/Odoo-17.0-714B67) ![License LGPL-3](https://img.shields.io/badge/license-LGPL--3-blue) ![Version 17.0.1.0.1](https://img.shields.io/badge/version-17.0.1.0.1-informational)
+
+> My tasks in the MobileDoo app: a timer that logs the time spent, and done in one tap.
+
+Odoo 17 addon of [MobileDoo](https://github.com/MobileDoo) (`mobile_project`).
+
+## Overview
+
+My tasks in the MobileDoo app: what to do, for which customer, by when. A timer logs the time spent as an ordinary timesheet line, and a
+task is done in one tap.
+
+## Features
+
+- **My tasks**: open tasks assigned to the user, by deadline then priority, searchable by task, project or customer.
+- **Timer**: *Start the timer* on a task, *Stop and log the time* writes a timesheet line (one minute at least) with the user's rights,
+  so the project's hours, the timesheets on the web and the invoicing of time follow as usual. One timer per user: starting another
+  task stops and logs the running one first. The timer runs on the server, so it keeps counting when the phone is off.
+- **Done** closes the task (and stops its timer first).
+- Hours shown as 02:30, as on the web, not 2.5.
+- Odoo Community has no task timer (Enterprise's `timer` module does it): the app gives one to Community too.
+- Home tile *My tasks* and bottom tab *Tasks*.
+
+## Requirements
+
+| | |
+|---|---|
+| Odoo | 17.0 (Community or Enterprise) |
+| Odoo modules | `hr_timesheet` |
+| MobileDoo addons | [`mobile_connector`](https://github.com/MobileDoo/mobile_connector/tree/17.0) (same branch) |
+| Client | the [MobileDoo](https://github.com/MobileDoo) app for Android and iPhone |
+
+This branch targets **Odoo 17** only; use the branch of your Odoo version.
+
+## Installation
+
+```bash
+git clone --branch 17.0 https://github.com/MobileDoo/mobile_project.git
+git clone --branch 17.0 https://github.com/MobileDoo/mobile_connector.git
+# add the cloned folders to addons_path in odoo.conf, then:
+odoo -d <database> -i mobile_project --stop-after-init
+```
+
+The addon is the `mobile_project/` folder at the root of the repository, so the repository folder itself can go on `addons_path`.
+
+`auto_install` is set: Odoo installs `mobile_project` by itself as soon as all its dependencies are installed, so putting the folders on `addons_path` and updating the Apps list is enough.
+
+To upgrade after pulling a newer version: `odoo -d <database> -u mobile_project --stop-after-init`.
+
+## How it works
+
+| Piece | Technical detail |
+|---|---|
+| Record service | `tasks` on `project.task`: scope `mine` (capability `view`) |
+| Services | `mobile.task.service`; model `mobile.timesheet.timer` (one per user) |
+| Routes | Generic `/records/tasks/*`; the record carries `timer_start` when the user's timer runs on it |
+
+### Capabilities
+
+| Capability | Granted when |
+|---|---|
+| `view` | member of `project.group_project_user` with read access to `project.task` |
+| `log` | member of `hr_timesheet.group_hr_timesheet_user` (without it the timer is not offered) |
+
+## Security
+
+`mobile.timesheet.timer` has a record rule: a user only sees and stops their own timer. Timesheet lines are written as the signed-in
+user, with Odoo's access rights and record rules.
+
+## Extending
+
+Change the list with `_mobile_domain(scope, params)` and the buttons with `_mobile_buttons(record, buttons)`.
+
+## Contributing
+
+Issues and pull requests are welcome. Open pull requests against the branch of the Odoo version you are fixing (this one is `17.0`) and
+keep the change inside the `mobile_project/` folder.
+
+These repositories are published from MobileDoo's development repository, which remains the source of truth. A merged pull request is
+taken back there, and the branches of the other Odoo versions are updated by the maintainers, so a fix is usually welcome even if you can
+only test it on one version. `README.md` and `LICENSE` are generated at each release; changes to them are not carried back.
+
+## License
+
+LGPL-3: see [LICENSE](LICENSE).
