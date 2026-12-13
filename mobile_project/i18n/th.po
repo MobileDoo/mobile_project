@@ -1,0 +1,54 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mobile_project
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: th\n"
+
+#. module: mobile_project
+#. odoo-python
+#: code:addons/mobile_project/models/mobile_api.py:0
+msgid "My tasks"
+msgstr "งานของฉัน"
+
+#. module: mobile_project
+#. odoo-python
+#: code:addons/mobile_project/models/mobile_api.py:0
+msgid "Tasks"
+msgstr "งาน"
+
+#. module: mobile_project
+#. odoo-python
+#: code:addons/mobile_project/models/mobile_task_service.py:0
+msgid "Stop and log the time"
+msgstr "หยุดและบันทึกเวลา"
+
+#. module: mobile_project
+#. odoo-python
+#: code:addons/mobile_project/models/mobile_task_service.py:0
+msgid "Start the timer"
+msgstr "เริ่มจับเวลา"
+
+#. module: mobile_project
+#. odoo-python
+#: code:addons/mobile_project/models/mobile_task_service.py:0
+msgid "Done"
+msgstr "เสร็จ"
+
+#. module: mobile_project
+#. odoo-python
+#: code:addons/mobile_project/models/mobile_task_service.py:0
+msgid "No timer runs on this task."
+msgstr "ไม่มีการจับเวลาในงานนี้"
+
+#. module: mobile_project
+#. odoo-python
+#: code:addons/mobile_project/models/mobile_task_service.py:0
+#, python-format
+msgid "%(minutes)s minutes logged on %(task)s"
+msgstr "บันทึก %(minutes)s นาทีให้ %(task)s"
